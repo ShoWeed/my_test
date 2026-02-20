@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海外出張レポート</title>
+    <style>
+        /* ===== Reset & Variables ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --pink:        #f7c5d5;
+            --pink-dark:   #e09ab8;
+            --blue:        #c5dff7;
+            --blue-dark:   #90bce0;
+            --green:       #c5f0d4;
+            --green-dark:  #8dd4a8;
+            --purple:      #dfc5f7;
+            --purple-dark: #b890e0;
+            --yellow:      #f7f0c5;
+            --yellow-dark: #d8cc80;
+            --peach:       #f7dcc5;
+            --peach-dark:  #e0b890;
+            --bg:          #fdf8f5;
+            --card:        #ffffff;
+            --text:        #4a3f4a;
+            --text-sub:    #8a7a8a;
+            --border:      #eedde8;
+            --shadow:      rgba(160, 130, 160, 0.18);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.85;
+        }
+
+        /* ===== Reading Progress Bar ===== */
+        #progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pink-dark), var(--purple-dark), var(--blue-dark));
+            z-index: 1001;
+            transition: width 0.08s linear;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background: linear-gradient(135deg, #f7c5d5 0%, #e8d0f7 45%, #c5dff7 100%);
+            padding: 64px 40px 52px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.35) 0%, transparent 65%);
+            animation: pulse-bg 9s ease-in-out infinite;
+        }
+        @keyframes pulse-bg {
+            0%, 100% { transform: scale(1) translate(0,0); }
+            50%       { transform: scale(1.08) translate(3%, 2%); }
+        }
+
+        .report-title {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--text);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.02em;
+        }
+        .report-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .report-meta {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+        .meta-badge {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(6px);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* ===== Layout ===== */
+        .wrapper {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 44px 20px 60px;
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+        @media (max-width: 800px) {
+            .wrapper { grid-template-columns: 1fr; }
+        }
+
+        /* ===== TOC Sidebar ===== */
+        .sidebar { position: sticky; top: 24px; }
+
+        .toc-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 4px 22px var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .toc-heading {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--pink);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .toc-list { list-style: none; }
+        .toc-list li { margin-bottom: 3px; }
+        .toc-list a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 0.84rem;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+            line-height: 1.4;
+        }
+        .toc-list a:hover, .toc-list a.active {
+            background: var(--pink);
+            color: var(--text);
+            border-left-color: var(--pink-dark);
+        }
+        .toc-day { font-size: 0.72rem; color: var(--text-sub); }
+        .toc-list a.active .toc-day { color: var(--text); }
+
+        /* Mobile TOC toggle */
+        .toc-toggle-btn {
+            display: none;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 2px 10px var(--shadow);
+            margin-bottom: 4px;
+        }
+        @media (max-width: 800px) {
+            .toc-toggle-btn { display: block; }
+            .toc-card.collapsed { display: none; }
+            .sidebar { position: static; }
+        }
+
+        /* ===== Action Bar ===== */
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 9px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .btn:hover { background: var(--pink); border-color: var(--pink-dark); transform: translateY(-1px); }
+
+        /* ===== Chapter Cards ===== */
+        .chapter {
+            background: var(--card);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 22px var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 48px;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .chapter.visible { opacity: 1; transform: translateY(0); }
+
+        /* Chapter color themes */
+        .ch-pink   .chapter-header { background: linear-gradient(135deg, #f9d0e0, #fceaf2); }
+        .ch-blue   .chapter-header { background: linear-gradient(135deg, #c8e4f8, #e4f2fc); }
+        .ch-green  .chapter-header { background: linear-gradient(135deg, #c8f2d8, #e4fced); }
+        .ch-purple .chapter-header { background: linear-gradient(135deg, #e4d0f8, #f2eafc); }
+        .ch-peach  .chapter-header { background: linear-gradient(135deg, #f8e0c8, #fceee0); }
+        .ch-yellow .chapter-header { background: linear-gradient(135deg, #f8f0c8, #fcf8e0); }
+
+        .chapter-header {
+            padding: 26px 30px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .day-badge {
+            width: 62px;
+            height: 62px;
+            background: rgba(255,255,255,0.82);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .day-num  { font-size: 1.5rem; font-weight: 800; line-height: 1; color: var(--text); }
+        .day-lbl  { font-size: 0.6rem; color: var(--text-sub); letter-spacing: 0.05em; }
+        .ch-info  { flex: 1; min-width: 0; }
+        .ch-title { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+        .ch-date  { font-size: 0.88rem; color: var(--text-sub); margin-top: 3px; }
+        .ch-emoji { font-size: 2rem; flex-shrink: 0; }
+
+        /* ===== Section ===== */
+        .section {
+            padding: 26px 30px;
+            border-top: 1px solid var(--border);
+        }
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.1em;
+            background: linear-gradient(to bottom, var(--pink-dark), var(--purple-dark));
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        .section-text {
+            font-size: 0.97rem;
+            color: var(--text);
+            line-height: 1.9;
+        }
+
+        /* ===== Image Grid ===== */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .img-item {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: zoom-in;
+            aspect-ratio: 4 / 3;
+            background: var(--bg);
+            border: 2px solid transparent;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+        .img-item:hover {
+            border-color: var(--pink-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px var(--shadow);
+        }
+        .img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+            display: block;
+        }
+        .img-item:hover img { transform: scale(1.06); }
+        .img-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(60,40,60,0.75), transparent);
+            padding: 24px 10px 8px;
+            color: #fff;
+            font-size: 0.78rem;
+            line-height: 1.3;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .img-item:hover .img-overlay { opacity: 1; }
+        .img-zoom-icon {
+            position: absolute;
+            top: 8px; right: 8px;
+            width: 28px; height: 28px;
+            background: rgba(255,255,255,0.88);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .img-item:hover .img-zoom-icon { opacity: 1; }
+
+        /* ===== Callout Boxes ===== */
+        .callout {
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin: 16px 0;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            border-left: 4px solid;
+        }
+        .callout-note   { background: linear-gradient(135deg, #f7f0c5, #fff9e0); border-color: var(--yellow-dark); }
+        .callout-tip    { background: linear-gradient(135deg, #c8f2d8, #e4fcec); border-color: var(--green-dark); }
+        .callout-info   { background: linear-gradient(135deg, #c8e4f8, #e4f2fc); border-color: var(--blue-dark); }
+        .callout-action { background: linear-gradient(135deg, #f9d0e0, #fceaf2); border-color: var(--pink-dark); }
+
+        /* ===== Stats Grid ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .stat-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+        .stat-val { font-size: 1.55rem; font-weight: 700; color: var(--text); }
+        .stat-lbl { font-size: 0.76rem; color: var(--text-sub); margin-top: 4px; }
+
+        /* ===== Tag List ===== */
+        .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .tag {
+            background: var(--pink);
+            color: var(--text);
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== Lightbox ===== */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 35, 0.92);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        #lightbox.open { display: flex; }
+        .lb-inner {
+            position: relative;
+            max-width: 92vw;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #lb-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+            transition: opacity 0.2s;
+        }
+        #lb-caption {
+            color: rgba(255,255,255,0.88);
+            margin-top: 16px;
+            font-size: 0.93rem;
+            text-align: center;
+            max-width: 600px;
+            min-height: 1.4em;
+        }
+        #lb-counter {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+        .lb-btn {
+            position: absolute;
+            background: rgba(255,255,255,0.18);
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lb-btn:hover { background: rgba(255,255,255,0.35); }
+        .lb-close { width: 38px; height: 38px; top: -46px; right: -6px; font-size: 1.1rem; }
+        .lb-prev  { width: 48px; height: 48px; top: 50%; left: -64px; transform: translateY(-50%); }
+        .lb-next  { width: 48px; height: 48px; top: 50%; right: -64px; transform: translateY(-50%); }
+
+        @media (max-width: 600px) {
+            .lb-prev { left: -54px; }
+            .lb-next { right: -54px; }
+        }
+
+        /* ===== Back to Top ===== */
+        #back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--pink-dark), var(--purple-dark));
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(180,120,180,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        #back-top.show { display: flex; }
+        #back-top:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(180,120,180,0.5); }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+        }
+        footer p + p { margin-top: 6px; font-size: 0.78rem; }
+
+        /* ===== Print ===== */
+        @media print {
+            #progress-bar, #back-top, .sidebar, .action-bar { display: none !important; }
+            .wrapper { grid-template-columns: 1fr; }
+            .chapter { opacity: 1 !important; transform: none !important; break-inside: avoid; }
+            header::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div id="progress-bar"></div>
+
+<!-- ===== Header ===== -->
+<header>
+    <h1 class="report-title">✈️ 海外出張レポート</h1>
+    <p class="report-subtitle">現地の様子をみんなにお届け！</p>
+    <div class="report-meta">
+        <span class="meta-badge">📅 2024年3月10日〜15日</span>
+        <span class="meta-badge">📍 ニューヨーク, アメリカ</span>
+        <span class="meta-badge">👤 山田 太郎</span>
+        <span class="meta-badge">🏢 営業部</span>
+    </div>
+</header>
+
+<!-- ===== Main Layout ===== -->
+<div class="wrapper">
+
+    <!-- Sidebar TOC -->
+    <aside class="sidebar">
+        <button class="toc-toggle-btn" id="toc-toggle-btn" onclick="toggleTOC()">📋 目次を表示 ▼</button>
+        <nav class="toc-card" id="toc-card">
+            <div class="toc-heading">📋 目次</div>
+            <ul class="toc-list" id="toc-list"></ul>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main>
+        <div class="action-bar">
+            <button class="btn" onclick="window.print()">🖨️ 印刷</button>
+            <button class="btn" onclick="copyLink()">🔗 リンクをコピー</button>
+        </div>
+
+        <!-- ==============================
+             DAY 1
+        ============================== -->
+        <article class="chapter ch-pink" id="chapter-1">
+            <div class="chapter-header">
+                <div class="day-badge">
+                    <span class="day-num">1</span>
+                    <span class="day-lbl">DAY</span>
+                </div>
+                <div class="ch-info">
+                    <h2 class="ch-title">出発 → ニューヨーク到着</h2>
+                    <p class="ch-date">2024年3月10日（日）</p>
+                </div>
+                <span class="ch-emoji">🛫</span>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">フライト</h3>
+                <p class="section-text">
+                    成田から約14時間のフライトでJFKに到着！思ったより長くなかったです。機内食はチキンをチョイス。
+                    隣の席の方がとても気さくな方で、アメリカの文化についていろいろ教えてもらいました 😄
+                </p>
+                <div class="callout callout-info">
+                    💡 JFKは広いのでターミナル間の移動に時間がかかります。乗り継ぎがある方は余裕をもって！
+                </div>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="雲の上からの景色">
+                        <img src="https://picsum.photos/seed/flight1/600/450" alt="機内からの景色">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">雲の上からの景色</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="機内食（チキン）">
+                        <img src="https://picsum.photos/seed/food1/600/450" alt="機内食">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">機内食（チキン）</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">ホテルチェックイン</h3>
+                <p class="section-text">
+                    マンハッタン中心部のホテルに宿泊。部屋からタイムズスクエアが見えて感動！
+                    到着が夜だったので、ライトアップがとてもきれいでした 🌃
+                </p>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="ホテルの部屋からの夜景">
+                        <img src="https://picsum.photos/seed/hotel1/600/450" alt="ホテルからの夜景">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">ホテルの部屋からの夜景</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="タイムズスクエア到着！">
+                        <img src="https://picsum.photos/seed/times1/600/450" alt="タイムズスクエア">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">タイムズスクエア到着！</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ==============================
+             DAY 2
+        ============================== -->
+        <article class="chapter ch-blue" id="chapter-2">
+            <div class="chapter-header">
+                <div class="day-badge">
+                    <span class="day-num">2</span>
+                    <span class="day-lbl">DAY</span>
+                </div>
+                <div class="ch-info">
+                    <h2 class="ch-title">クライアント訪問・打ち合わせ</h2>
+                    <p class="ch-date">2024年3月11日（月）</p>
+                </div>
+                <span class="ch-emoji">💼</span>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">午前：ABC社訪問</h3>
+                <p class="section-text">
+                    ミッドタウンのオフィスでABC社の方々と打ち合わせ。先方はとてもフレンドリーで、
+                    最初にコーヒーとドーナツでもてなしてくれました（アメリカらしい！）。
+                    新製品のデモを行い、好感触でした 🎉
+                </p>
+                <div class="callout callout-action">
+                    📝 次のアクション：資料の英訳版を3月末までに送付する
+                </div>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="ABC社のエントランス">
+                        <img src="https://picsum.photos/seed/office1/600/450" alt="ABC社のエントランス">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">ABC社のエントランス</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="ウェルカムドーナツ＆コーヒー">
+                        <img src="https://picsum.photos/seed/donut1/600/450" alt="ドーナツとコーヒー">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">ウェルカムドーナツ＆コーヒー</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="プレゼンの様子">
+                        <img src="https://picsum.photos/seed/meeting1/600/450" alt="プレゼン">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">プレゼンの様子</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">ランチ：NYのフード事情</h3>
+                <p class="section-text">
+                    先方に連れて行ってもらったデリでランチ。ニューヨークのサンドイッチはとにかくボリューミー！
+                    一人では食べきれないほどでした。値段も日本よりかなり高め…
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val">$28</div>
+                        <div class="stat-lbl">ランチ代</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">1.5kg</div>
+                        <div class="stat-lbl">サンドイッチの重さ（体感）</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">😭</div>
+                        <div class="stat-lbl">財布へのダメージ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">午後：XYZ社訪問</h3>
+                <p class="section-text">
+                    午後は別のクライアントであるXYZ社を訪問。ミーティングは英語でしたが、
+                    通訳の方のサポートのおかげでスムーズに進みました。
+                    先方からも前向きなフィードバックをいただけました！
+                </p>
+                <div class="callout callout-tip">
+                    ✅ XYZ社は来月のオンラインフォローアップに前向きな様子でした
+                </div>
+            </div>
+        </article>
+
+        <!-- ==============================
+             DAY 3
+        ============================== -->
+        <article class="chapter ch-green" id="chapter-3">
+            <div class="chapter-header">
+                <div class="day-badge">
+                    <span class="day-num">3</span>
+                    <span class="day-lbl">DAY</span>
+                </div>
+                <div class="ch-info">
+                    <h2 class="ch-title">業界展示会・ネットワーキング</h2>
+                    <p class="ch-date">2024年3月12日（火）</p>
+                </div>
+                <span class="ch-emoji">🎪</span>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">ジャビッツセンターで展示会参加</h3>
+                <p class="section-text">
+                    世界中の企業が出展していて規模が圧倒的でした。
+                    競合他社の動向も把握でき、最新トレンドを肌で感じることができました。
+                </p>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="展示会の全体の様子（広い！）">
+                        <img src="https://picsum.photos/seed/expo1/600/450" alt="展示会">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">展示会の全体の様子（広い！）</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="弊社ブースの設営">
+                        <img src="https://picsum.photos/seed/booth1/600/450" alt="弊社ブース">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">弊社ブースの設営</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="各国の企業と名刺交換">
+                        <img src="https://picsum.photos/seed/network1/600/450" alt="名刺交換">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">各国の企業と名刺交換</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="気になった競合他社の展示">
+                        <img src="https://picsum.photos/seed/rival1/600/450" alt="競合他社ブース">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">気になった競合他社の展示</div>
+                    </div>
+                </div>
+                <div class="tag-list">
+                    <span class="tag">🤝 名刺 47枚獲得</span>
+                    <span class="tag">🌍 15カ国の企業と交流</span>
+                    <span class="tag">📊 新トレンド把握</span>
+                    <span class="tag">🏆 弊社ブース好評</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">夜：ネットワーキングパーティー</h3>
+                <p class="section-text">
+                    展示会後のパーティーに参加。立食形式でカクテルを片手に各国のビジネスパーソンと交流しました。
+                    英語でのスモールトークは緊張しましたが、なんとか乗り越えました 💪
+                </p>
+                <div class="callout callout-tip">
+                    💡 現地ではLinkedInのQRコードが主流！名刺より先にQRコードを見せ合う感じでした。
+                </div>
+            </div>
+        </article>
+
+        <!-- ==============================
+             DAY 4
+        ============================== -->
+        <article class="chapter ch-purple" id="chapter-4">
+            <div class="chapter-header">
+                <div class="day-badge">
+                    <span class="day-num">4</span>
+                    <span class="day-lbl">DAY</span>
+                </div>
+                <div class="ch-info">
+                    <h2 class="ch-title">観光・文化体験</h2>
+                    <p class="ch-date">2024年3月13日（水）</p>
+                </div>
+                <span class="ch-emoji">🗽</span>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">マンハッタン散策</h3>
+                <p class="section-text">
+                    午前中は少し時間があったのでセントラルパークを散歩。3月でまだ少し寒かったですが、
+                    地元の人たちがランニングや犬の散歩をしていて、日常の風景を見ることができました。
+                </p>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="セントラルパーク（春の気配）">
+                        <img src="https://picsum.photos/seed/park1/600/450" alt="セントラルパーク">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">セントラルパーク（春の気配）</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="5番街のショーウィンドウ">
+                        <img src="https://picsum.photos/seed/5th1/600/450" alt="5番街">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">5番街のショーウィンドウ</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="ハイラインからの眺め">
+                        <img src="https://picsum.photos/seed/high1/600/450" alt="ハイライン">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">ハイラインからの眺め</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">ディナー：本場NYピザ</h3>
+                <p class="section-text">
+                    夜はブルックリンのレストランへ。NYで有名なピザを本場で！
+                    薄くてパリパリのクリスピー系で、大きなスライスがとても印象的でした 🍕
+                </p>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="本場NYスタイルのピザ！でかい！">
+                        <img src="https://picsum.photos/seed/pizza1/600/450" alt="NYピザ">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">本場NYスタイルのピザ！でかい！</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="ブルックリンブリッジの夜景">
+                        <img src="https://picsum.photos/seed/bridge1/600/450" alt="ブルックリンブリッジ">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">ブルックリンブリッジの夜景</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ==============================
+             DAY 5
+        ============================== -->
+        <article class="chapter ch-peach" id="chapter-5">
+            <div class="chapter-header">
+                <div class="day-badge">
+                    <span class="day-num">5</span>
+                    <span class="day-lbl">DAY</span>
+                </div>
+                <div class="ch-info">
+                    <h2 class="ch-title">最終ミーティング・おみやげ購入</h2>
+                    <p class="ch-date">2024年3月14日（木）</p>
+                </div>
+                <span class="ch-emoji">🛍️</span>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">オンライン総括ミーティング</h3>
+                <p class="section-text">
+                    今回の出張の成果を確認する社内ミーティング（オンライン）をホテルで実施。
+                    日本との時差が14時間あるため早朝スタートでしたが、充実した報告ができました。
+                </p>
+                <div class="callout callout-note">
+                    ⏰ 日本時間の9:00 = ニューヨーク時間の19:00（前日）。時差に気をつけて！
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">おみやげ購入</h3>
+                <p class="section-text">
+                    タイムズスクエア周辺とDuane Readeでお土産を購入。
+                    アメリカのスナック菓子はボリューム満点！TWINKIESとオレオは定番ですね。
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val">$120</div>
+                        <div class="stat-lbl">お土産代合計</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">15人</div>
+                        <div class="stat-lbl">配った人数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">3kg</div>
+                        <div class="stat-lbl">お土産の重量（推定）</div>
+                    </div>
+                </div>
+                <div class="image-grid">
+                    <div class="img-item" onclick="openLB(this)" data-caption="買い込んだお土産たち">
+                        <img src="https://picsum.photos/seed/souvenir1/600/450" alt="お土産">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">買い込んだお土産たち</div>
+                    </div>
+                    <div class="img-item" onclick="openLB(this)" data-caption="タイムズスクエアで最後の記念撮影">
+                        <img src="https://picsum.photos/seed/times2/600/450" alt="タイムズスクエア">
+                        <div class="img-zoom-icon">🔍</div>
+                        <div class="img-overlay">タイムズスクエアで最後の記念撮影</div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- ==============================
+             DAY 6
+        ============================== -->
+        <article class="chapter ch-yellow" id="chapter-6">
+            <div class="chapter-header">
+                <div class="day-badge">
+                    <span class="day-num">6</span>
+                    <span class="day-lbl">DAY</span>
+                </div>
+                <div class="ch-info">
+                    <h2 class="ch-title">帰国・まとめ</h2>
+                    <p class="ch-date">2024年3月15日（金）</p>
+                </div>
+                <span class="ch-emoji">🛬</span>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">帰国フライト</h3>
+                <p class="section-text">
+                    JFKを出発し、約14時間かけて無事に成田へ帰国しました。
+                    時差ボケとの戦いが始まりましたが、今回の出張は非常に充実した内容でした！
+                </p>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">✨ 出張まとめ</h3>
+                <p class="section-text">
+                    今回のニューヨーク出張を通じて、多くの成果を得ることができました。
+                    新規クライアントとの関係構築・展示会での最新トレンド把握・異文化での業務経験は、
+                    今後の仕事に大いに活かせると思います。
+                </p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val">6日間</div>
+                        <div class="stat-lbl">出張期間</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">5社</div>
+                        <div class="stat-lbl">訪問企業数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">47枚</div>
+                        <div class="stat-lbl">名刺獲得数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val">∞</div>
+                        <div class="stat-lbl">思い出</div>
+                    </div>
+                </div>
+                <div class="callout callout-tip">
+                    🎉 次回の出張が楽しみです！また海外に行けるように日々の業務を頑張りましょう！
+                </div>
+            </div>
+        </article>
+
+    </main>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>海外出張レポート 2024 | 山田 太郎（営業部）</p>
+    <p>このレポートは社内共有用です</p>
+</footer>
+
+<!-- Back to top button -->
+<button id="back-top" title="トップへ戻る" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="lbBgClick(event)">
+    <div class="lb-inner">
+        <button class="lb-btn lb-close" onclick="closeLB()">✕</button>
+        <button class="lb-btn lb-prev" onclick="lbNav(-1)">‹</button>
+        <img id="lb-img" src="" alt="">
+        <button class="lb-btn lb-next" onclick="lbNav(1)">›</button>
+        <p id="lb-caption"></p>
+        <p id="lb-counter"></p>
+    </div>
+</div>
+
+<script>
+/* ===== Progress bar & scroll events ===== */
+window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress-bar').style.width = (max > 0 ? (scrolled / max * 100) : 0) + '%';
+
+    document.getElementById('back-top').classList.toggle('show', scrolled > 320);
+
+    updateTOCActive();
+});
+
+/* ===== TOC generation ===== */
+function buildTOC() {
+    const list = document.getElementById('toc-list');
+    document.querySelectorAll('.chapter').forEach(ch => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="#${ch.id}" data-id="${ch.id}">
+            ${ch.querySelector('.ch-emoji').textContent}
+            ${ch.querySelector('.ch-title').textContent}
+            <br><span class="toc-day">${ch.querySelector('.ch-date').textContent}</span>
+        </a>`;
+        li.querySelector('a').addEventListener('click', e => {
+            // close mobile TOC after click
+            if (window.innerWidth <= 800) collapseTOC();
+        });
+        list.appendChild(li);
+    });
+}
+
+function updateTOCActive() {
+    let current = '';
+    document.querySelectorAll('.chapter').forEach(ch => {
+        if (ch.getBoundingClientRect().top <= 160) current = ch.id;
+    });
+    document.querySelectorAll('.toc-list a').forEach(a => {
+        a.classList.toggle('active', a.dataset.id === current);
+    });
+}
+
+/* ===== Mobile TOC ===== */
+function toggleTOC() {
+    const card = document.getElementById('toc-card');
+    const btn  = document.getElementById('toc-toggle-btn');
+    const collapsed = card.classList.toggle('collapsed');
+    btn.textContent = collapsed ? '📋 目次を表示 ▼' : '📋 目次を閉じる ▲';
+}
+function collapseTOC() {
+    document.getElementById('toc-card').classList.add('collapsed');
+    document.getElementById('toc-toggle-btn').textContent = '📋 目次を表示 ▼';
+}
+
+/* ===== Scroll animation ===== */
+const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.chapter').forEach(ch => io.observe(ch));
+
+/* ===== Lightbox ===== */
+let imgs = [], lbIdx = 0;
+
+function initLB() { imgs = [...document.querySelectorAll('.img-item')]; }
+
+function openLB(el) {
+    lbIdx = imgs.indexOf(el);
+    showLB();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function showLB() {
+    const el = imgs[lbIdx];
+    document.getElementById('lb-img').src = el.querySelector('img').src;
+    document.getElementById('lb-caption').textContent = el.dataset.caption || '';
+    document.getElementById('lb-counter').textContent = `${lbIdx + 1} / ${imgs.length}`;
+}
+
+function closeLB() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function lbBgClick(e) { if (e.target === document.getElementById('lightbox')) closeLB(); }
+
+function lbNav(dir) {
+    lbIdx = (lbIdx + dir + imgs.length) % imgs.length;
+    const img = document.getElementById('lb-img');
+    img.style.opacity = '0';
+    setTimeout(() => { showLB(); img.style.opacity = '1'; }, 160);
+}
+
+document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape')     closeLB();
+    if (e.key === 'ArrowRight') lbNav(1);
+    if (e.key === 'ArrowLeft')  lbNav(-1);
+});
+
+/* ===== Copy link ===== */
+function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = document.querySelector('.btn[onclick="copyLink()"]');
+        const orig = btn.textContent;
+        btn.textContent = '✅ コピーしました！';
+        setTimeout(() => btn.textContent = orig, 2000);
+    });
+}
+
+/* ===== Init ===== */
+buildTOC();
+initLB();
+// Mobile: start with TOC collapsed
+if (window.innerWidth <= 800) collapseTOC();
+</script>
+</body>
+</html>
